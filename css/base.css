@@ -1,0 +1,74 @@
+/* Theme colors, reset and background */
+
+:root {
+  --bg: #070a1c;
+  --ink: #eef0ff;
+  --mute: #a3a9d0;
+  --glass: #ffffff0a;
+  --line: #ffffff1c;
+  --v: #9b6bff;
+  --b: #3d7bff;
+  --c: #2ee6e0;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f3f4ff;
+  --ink: #11142e;
+  --mute: #4d5380;
+  --glass: #ffffffb8;
+  --line: #2a2f6b22;
+  --v: #6d35e0;
+  --b: #2457d6;
+  --c: #00726f;
+  color-scheme: light;
+}
+[data-theme="forest"] {
+  --bg: #2d353b;
+  --ink: #d3c6aa;
+  --mute: #b4bcab;
+  --glass: #343f44cc;
+  --line: #56635f;
+  --v: #d699b6;
+  --b: #7fbbb3;
+  --c: #a7c080;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1rem/1.65 Sora,
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at var(--x, 75%) var(--y, 15%),
+      #7c4dff38,
+      transparent 35rem
+    ),
+    radial-gradient(circle at 0 70%, #1e7bff2e, transparent 30rem),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/44px 44px;
+}
+a {
+  color: var(--c);
+}
+:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 3px;
+}
